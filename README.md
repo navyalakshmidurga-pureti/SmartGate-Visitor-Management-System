@@ -36,6 +36,155 @@
  - Transmit timestamped transaction logs through UART0.
 
 ## 3. Hardware Components
-| Left Align | Center Align | Right Align |
-|:-----------|:------------:|------------:|
-wdnkejbck      ne d eh
+
+| Component | Purpose |
+|-----------|---------|
+| LPC2148 ARM7 Development Board | Main controller |
+| 16×2 LCD | Display system status |
+| 4×4 Matrix Keypad | Visitor ID and password input |
+| GPIO Switch SW1 | Visitor entry |
+| GPIO Switch SW2 | Visitor exit |
+| SW3 / EINT1 | Administrator request |
+| RTC Crystal (32.768 kHz) | RTC clock source |
+| MAX232 | UART voltage-level interfacing |
+| PC Serial Terminal | Monitoring transaction logs |
+| Regulated Power Supply | Hardware operation |
+
+## 4. Software Requirements
+- Embedded C
+- Keil µVision IDE
+- LPC2148 Microcontroller
+- Register-level Programming
+- UART Serial Terminal
+
+ ## 5. System Architecture
+ The LPC2148 acts as the central controller and coordinates all connected peripherals.
+
+## Input Modules:
+- 4×4 Matrix Keypad
+- Entry and Exit GPIO Switches
+- Administrator Interrupt Switch
+## Processing Modules:
+- Flash-based Visitor ID Database
+- RTC Module
+- GPIO and Keypad Interface
+- Timer and Interrupt Controller
+- Visitor Record Management
+## Output Modules:
+- 16×2 LCD Display
+- UART0 Serial Communication
+- PC Serial Terminal
+  
+## 6. Hardware Connections - - LPC2148 Pin Configuration
+
+| Interface | LPC2148 Pin |
+|-----------|-------------|
+| SW1 – Entry | P0.18 |
+| SW2 – Exit | P0.19 |
+| SW3 – Administrator | P0.3 / EINT1 |
+| Keypad Rows | P1.16–P1.19 |
+| Keypad Columns | P1.20–P1.23 |
+| UART0 TX | P0.0 |
+| UART0 RX | P0.1 |
+| LCD Data D0–D7 | P0.8–P0.15 |
+| LCD RS | P0.16 |
+| LCD EN | P0.17 |
+| LCD RW | GND |
+| RTC | Internal RTC |
+
+## 7. Working Principle
+
+- Step 1: System Initialization
+
+Initialize LCD, GPIO, keypad, RTC, timers, EINT1/VIC and UART0. Display the system-ready message.
+
+- Step 2: Visitor Identification
+
+The visitor enters a four-digit ID using the keypad. The entered ID is checked against the predefined Flash database.
+
+- Step 3: Visitor Entry
+
+After successful ID validation, the visitor presses SW1. The system records the entry timestamp, updates visitor status and increments occupancy.
+
+- Step 4: Visitor Exit
+
+The visitor enters the authorized ID and presses SW2. The system records the exit timestamp, calculates visit duration and decrements occupancy.
+
+- Step 5: Administrator Authentication
+
+Pressing SW3 generates an EINT1 interrupt and opens the administrator password prompt. The administrator must enter the correct password to access configuration mode.
+
+- Step 6: RTC Configuration
+
+After successful authentication, the administrator can configure the RTC date and time using the keypad. Invalid date and time values are rejected.
+
+- Step 7: UART Logging
+
+The system transmits visitor entry, exit, unauthorized access, administrator authentication and RTC update events through UART0 to a PC.
+
+## 8. Keypad Operations
+
+| Key | Function |
+|-----|----------|
+| 0–9 | Enter visitor ID, password or RTC values |
+| # | Confirm input |
+| * | Clear / Cancel input |
+| 1 / 2 | Administrator date / time menu |
+| D | Exit administrator mode |
+
+## 9. Main Features
+- Flash-based authorized visitor validation.
+- Visitor entry and exit tracking.
+- Duplicate entry prevention.
+- Invalid exit detection.
+- Real-time timestamp recording.
+- Password-protected administrator access.
+- RTC date and time configuration.
+- LCD-based monitoring.
+- UART0-based serial event logging.
+- Occupancy and visit duration calculation.
+- EINT1 external interrupt handling.
+
+  ## 10. Validation and Testing
+
+The following operations are considered during system testing:
+
+| Test Case | Expected Result |
+|-----------|-----------------|
+| Authorized Visitor ID | Access accepted |
+| Unauthorized Visitor ID | Access rejected |
+| Valid ID + SW1 | Entry recorded |
+| Duplicate Entry | Operation rejected |
+| Valid ID + SW2 | Exit and duration recorded |
+| Visitor Not Inside + SW2 | Operation rejected |
+| SW3 Administrator Request | Password prompt displayed |
+| Incorrect Password | Access denied |
+| Three Failed Attempts | Temporary lockout |
+| Correct Password | RTC configuration enabled |
+| Invalid Date / Time | Configuration rejected |
+| RTC Update | Updated values logged |
+
+## 11. Advantages
+
+- Prevents unauthorized visitor ID registration.
+- Avoids duplicate entry and invalid exit operations.
+- Provides standalone monitoring using LCD and keypad.
+- Restricts RTC configuration to authenticated administrators.
+- Maintains visitor occupancy and visit duration.
+- Provides timestamped logs for monitoring and auditing.
+- Uses modular Embedded C programming.
+
+## 12. Limitations
+
+- Authorized visitor IDs are predefined in Flash memory.
+- Adding or removing IDs requires firmware modification.
+- Visitor records stored in RAM are lost after reset.
+- Historical logs require PC-side capture.
+- No remote administration in the basic implementation.
+
+## 13. Hardware Implementation and Testing
+
+- The SmartGate system was implemented on an LPC2148 development board using Embedded C.
+- The hardware interfacing includes the LCD, matrix keypad, GPIO switches, RTC and UART communication modules.
+- The system was tested for visitor ID validation, entry and exit operations, administrator authentication and RTC configuration.
+- 
