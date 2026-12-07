@@ -6,9 +6,9 @@
 3. [Hardware Components](#HardwareComponents)
 4. [Software Requirements](#SoftwareRequirements)
 5. [System Architecture](#SystemArchitecture)
-   -[InputModules:](#InputModules)
-   -[Processing Modules:](#ProcessingModules)
-   -[Output Modules:](#OutputModules)
+    - [InputModules:](#InputModules)
+    - [Processing Modules:](#ProcessingModules)
+    - [Output Modules:](#OutputModules)
 6. [Hardware Connections](#HardwareConnections)
 7. [Working Principle](#WorkingPrinciple)
 8. [Keypad Operations](#KeypadOperations)
@@ -38,3 +38,4 @@
 ## 3. Hardware Components
 | Left Align | Center Align | Right Align |
 |:-----------|:------------:|------------:|
+wdnkejbck      ne d eh
