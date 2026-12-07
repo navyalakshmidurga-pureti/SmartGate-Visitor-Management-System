@@ -96,31 +96,31 @@
 
 - Step 1: System Initialization
 
-Initialize LCD, GPIO, keypad, RTC, timers, EINT1/VIC and UART0. Display the system-ready message.
+  Initialize LCD, GPIO, keypad, RTC, timers, EINT1/VIC and UART0. Display the system-ready message.
 
 - Step 2: Visitor Identification
 
-The visitor enters a four-digit ID using the keypad. The entered ID is checked against the predefined Flash database.
+  The visitor enters a four-digit ID using the keypad. The entered ID is checked against the predefined Flash database.
 
 - Step 3: Visitor Entry
 
-After successful ID validation, the visitor presses SW1. The system records the entry timestamp, updates visitor status and increments occupancy.
+  After successful ID validation, the visitor presses SW1. The system records the entry timestamp, updates visitor status and increments occupancy.
 
 - Step 4: Visitor Exit
 
-The visitor enters the authorized ID and presses SW2. The system records the exit timestamp, calculates visit duration and decrements occupancy.
+  The visitor enters the authorized ID and presses SW2. The system records the exit timestamp, calculates visit duration and decrements occupancy.
 
 - Step 5: Administrator Authentication
 
-Pressing SW3 generates an EINT1 interrupt and opens the administrator password prompt. The administrator must enter the correct password to access configuration mode.
+  Pressing SW3 generates an EINT1 interrupt and opens the administrator password prompt. The administrator must enter the correct password to access configuration   mode.
 
 - Step 6: RTC Configuration
 
-After successful authentication, the administrator can configure the RTC date and time using the keypad. Invalid date and time values are rejected.
+  After successful authentication, the administrator can configure the RTC date and time using the keypad. Invalid date and time values are rejected.
 
 - Step 7: UART Logging
 
-The system transmits visitor entry, exit, unauthorized access, administrator authentication and RTC update events through UART0 to a PC.
+  The system transmits visitor entry, exit, unauthorized access, administrator authentication and RTC update events through UART0 to a PC.
 
 ## 8. Keypad Operations
 
@@ -145,7 +145,7 @@ The system transmits visitor entry, exit, unauthorized access, administrator aut
 - Occupancy and visit duration calculation.
 - EINT1 external interrupt handling.
 
-  ## 10. Validation and Testing
+## 10. Validation and Testing
 
 The following operations are considered during system testing:
 
@@ -187,4 +187,3 @@ The following operations are considered during system testing:
 - The SmartGate system was implemented on an LPC2148 development board using Embedded C.
 - The hardware interfacing includes the LCD, matrix keypad, GPIO switches, RTC and UART communication modules.
 - The system was tested for visitor ID validation, entry and exit operations, administrator authentication and RTC configuration.
-- 
