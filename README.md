@@ -18,6 +18,8 @@
 12. [Limitations](#Limitations)
 13. [Hardware Implementation and Testing](#HardwareImplementationandTesting)
 14. [Project Demonstration](#ProjectDemonstration)
+15. [log file](#logfile)
+
 
     
 
@@ -237,5 +239,11 @@ The following operations are considered during system testing:
   
 <img width="1280" height="963" alt="image" src="https://github.com/user-attachments/assets/bf699f95-85eb-4fb2-869b-68d802745740" />
 
+## 15.logfile :
 
-
+- which will be the like a blueprint of the project outcome
+  
+  <img width="542" height="891" alt="image" src="https://github.com/user-attachments/assets/7635fd32-e3c8-4219-ac39-0e8064b2af77" />
+  <img width="437" height="906" alt="image" src="https://github.com/user-attachments/assets/5c626e2d-5da1-497d-9a46-d06a068425ef" />
+  <img width="541" height="883" alt="image" src="https://github.com/user-attachments/assets/406d0d09-d1e5-4ffc-a582-f37a90a0ab73" />
+  <img width="505" height="906" alt="image" src="https://github.com/user-attachments/assets/d2217315-57de-432d-be73-f463993a94f9" />
