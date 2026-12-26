@@ -17,6 +17,9 @@
 11. [Advantages](#Advantages)
 12. [Limitations](#Limitations)
 13. [Hardware Implementation and Testing](#HardwareImplementationandTesting)
+14. [Project Demonstration](#ProjectDemonstration)
+15. [video for Visualisation](#video)
+    
 
 
 
@@ -187,3 +190,52 @@ The following operations are considered during system testing:
 - The SmartGate system was implemented on an LPC2148 development board using Embedded C.
 - The hardware interfacing includes the LCD, matrix keypad, GPIO switches, RTC and UART communication modules.
 - The system was tested for visitor ID validation, entry and exit operations, administrator authentication and RTC configuration.
+
+## 14.Project Demonstration
+## step1:
+- This was like welcome message i.e SMARTGATE READY
+
+<img width="1280" height="963" alt="image" src="https://github.com/user-attachments/assets/7e6a21d2-6ae9-403d-b291-9e096d65e729" />
+
+## step2:
+- This is the information about in and out i.e SW1 and SW2
+
+  <img width="1280" height="963" alt="image" src="https://github.com/user-attachments/assets/983e6faa-c5b2-4af7-9301-74bf08c61011" />
+
+## step3:
+- This shows the initial state of the program like just display Time - day - date - visitors
+
+<img width="1280" height="963" alt="image" src="https://github.com/user-attachments/assets/58d1d0a9-1933-483e-ad98-ae65cd8e0ca1" />
+
+## step4:
+- when you press switch1 then its asking ENTER VISITOR ID  - eg= 1001
+
+<img width="1280" height="963" alt="image" src="https://github.com/user-attachments/assets/d3234260-8c8a-4ab6-a3e3-d43a153cd596" />
+
+## step5:
+- if entry is valid it shows ENTRY SUCCESS
+  
+<img width="1280" height="963" alt="image" src="https://github.com/user-attachments/assets/54176041-cc6f-4021-8f1d-cd274e84abaa" />
+
+## step6:
+- prevoius 1001 id was valid entry means that id was IN after now we exit that ID. SW2 for exit(out)
+
+  <img width="1280" height="963" alt="image" src="https://github.com/user-attachments/assets/d430c3c7-e8aa-43fd-b4f4-a25afebcf8ef" />
+## step7:
+- now after exit succes its show duration
+  
+  <img width="1280" height="963" alt="image" src="https://github.com/user-attachments/assets/78be1762-b079-418f-b3e1-97ef0af07a58" />
+
+## step8:
+- We have an option like admin request, for admin SW3 is pressed if SW3 is pressed its asking for password ,then enter the password
+  
+<img width="1280" height="963" alt="image" src="https://github.com/user-attachments/assets/12cf0872-8493-4059-9920-2daa51ad1f78" />
+
+## step9:
+- ADMIN option has chance to modify or change DATE,TIME,EXIT
+- 1 for DATE  2 for TIME   3 for EXIT
+  
+<img width="1280" height="963" alt="image" src="https://github.com/user-attachments/assets/bf699f95-85eb-4fb2-869b-68d802745740" />
+
+## 15 .video for Visualisation
+
