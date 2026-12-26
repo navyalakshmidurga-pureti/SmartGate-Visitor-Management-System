@@ -18,7 +18,7 @@
 12. [Limitations](#Limitations)
 13. [Hardware Implementation and Testing](#HardwareImplementationandTesting)
 14. [Project Demonstration](#ProjectDemonstration)
-15. [video for Visualisation](#video)
+
     
 
 
@@ -237,5 +237,5 @@ The following operations are considered during system testing:
   
 <img width="1280" height="963" alt="image" src="https://github.com/user-attachments/assets/bf699f95-85eb-4fb2-869b-68d802745740" />
 
-## 15 .video for Visualisation
+
 
